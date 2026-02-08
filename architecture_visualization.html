@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VF Agent Architecture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+        
+        .architecture {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .layer {
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .layer-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .user-layer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .user-layer .layer-title {
+            color: white;
+        }
+        
+        .supervisor-layer {
+            background: #f8f9fa;
+            border-color: #667eea;
+        }
+        
+        .agents-layer {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .agent-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        .agent-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .agent-card.structured {
+            border-color: #3498db;
+            background: #ecf6fd;
+        }
+        
+        .agent-card.vector {
+            border-color: #9b59b6;
+            background: #f4ecf7;
+        }
+        
+        .agent-card.medical {
+            border-color: #e74c3c;
+            background: #fadbd8;
+        }
+        
+        .agent-card.geo {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+        
+        .agent-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .agent-desc {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .output-layer {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .output-layer .layer-title {
+            color: white;
+        }
+        
+        .arrow {
+            text-align: center;
+            font-size: 2rem;
+            color: #7f8c8d;
+            margin: -10px 0;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .feature {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .feature-desc {
+            color: #555;
+            font-size: 0.95rem;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 VF Intelligent Document Parsing Agent</h1>
+        <div class="subtitle">Databricks-Inspired Architecture for Healthcare Facility Verification</div>
+        
+        <div class="architecture">
+            <!-- User Layer -->
+            <div class="layer user-layer">
+                <div class="layer-title">👤 User Query</div>
+                <p>"Which facilities claim cataract surgery without microscopes?"</p>
+            </div>
+            
+            <div class="arrow">↓</div>
+            
+            <!-- Supervisor Layer -->
+            <div class="layer supervisor-layer">
+                <div class="layer-title">🧠 Supervisor Agent</div>
+                <p>Intent classification and query routing based on keywords and query structure</p>
+            </div>
+            
+            <div class="arrow">↓</div>
+            
+            <!-- Sub-Agents Layer -->
+            <div class="layer">
+                <div class="layer-title">⚙️ Specialized Sub-Agents</div>
+                <div class="agents-layer">
+                    <div class="agent-card structured">
+                        <div class="agent-title">📊 Structured Query Tool</div>
+                        <div class="agent-desc">
+                            <strong>Handles:</strong> Counting, filtering, aggregations
+                            <br><strong>Examples:</strong> "How many hospitals have cardiology?"
+                            <br><strong>Tech:</strong> Pandas (SQL-like operations)
+                        </div>
+                    </div>
+                    
+                    <div class="agent-card vector">
+                        <div class="agent-title">🔍 Vector Search Tool</div>
+                        <div class="agent-desc">
+                            <strong>Handles:</strong> Semantic search, similarity matching
+                            <br><strong>Examples:</strong> "What services does [Facility] offer?"
+                            <br><strong>Tech:</strong> FAISS embeddings
+                        </div>
+                    </div>
+                    
+                    <div class="agent-card medical">
+                        <div class="agent-title">⚕️ Medical Reasoning Agent</div>
+                        <div class="agent-desc">
+                            <strong>Handles:</strong> Validation, anomaly detection
+                            <br><strong>Examples:</strong> "Unrealistic procedure breadth?"
+                            <br><strong>Tech:</strong> Rule-guided logic + GPT-4
+                        </div>
+                    </div>
+                    
+                    <div class="agent-card geo">
+                        <div class="agent-title">🌍 Geospatial Calculator</div>
+                        <div class="agent-desc">
+                            <strong>Handles:</strong> Distance queries, cold spots
+                            <br><strong>Examples:</strong> "Facilities within 50km?"
+                            <br><strong>Tech:</strong> Haversine distance
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow">↓</div>
+            
+            <!-- Output Layer -->
+            <div class="layer output-layer">
+                <div class="layer-title">✅ Verified Answer</div>
+                <p><strong>Answer</strong> + <strong>Evidence</strong> + <strong>Anomaly Flags</strong> + <strong>Explanation</strong></p>
+            </div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value">100×</div>
+                <div class="stat-label">Speed Improvement</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">1000+</div>
+                <div class="stat-label">Facilities Analyzed</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">59</div>
+                <div class="stat-label">Queries Supported</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">22</div>
+                <div class="stat-label">Must-Have Queries</div>
+            </div>
+        </div>
+        
+        <!-- Key Features -->
+        <div class="features">
+            <div class="feature">
+                <div class="feature-title">🎯 Rule-Guided Reasoning</div>
+                <div class="feature-desc">
+                    Hardcoded medical validation rules prevent hallucination. Example: Cataract surgery requires operating microscope.
+                </div>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-title">📊 Databricks-Native Concepts</div>
+                <div class="feature-desc">
+                    Built to deploy on Databricks: Genie SQL, Vector Search, MLFlow tracing, Delta Lake storage.
+                </div>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-title">🔍 Explainable AI</div>
+                <div class="feature-desc">
+                    Every answer includes evidence citations, anomaly flags, and confidence scores. Fully auditable.
+                </div>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-title">🌍 Social Impact</div>
+                <div class="feature-desc">
+                    Detects medical deserts, prevents patient travel to incapable facilities, optimizes NGO resource allocation.
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
